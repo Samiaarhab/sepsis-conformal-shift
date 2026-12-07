@@ -196,3 +196,31 @@ def holm(p_values):
         running = max(running, (len(p) - rank) * p[i])
         adjusted[i] = min(running, 1.0)
     return adjusted
+
+
+# --------------------------------------------------------------------------- early-warning label (notebook 06 onwards)
+
+def sepsis_onset(df):
+    """Estimated hour of sepsis onset (ICULOS) of each septic patient.
+
+    PhysioNet sets SepsisLabel = 1 from 6 hours before onset to the end of the record, so for most
+    septic patients onset = first positive hour + 6. When a patient is already positive at his first
+    hour, the start of his 6-hour window is before admission and this rule does not work: we then use
+    the end of the record, which comes 2 to 3 hours after onset for the other septic patients, and take
+    onset = last hour - 3 (the earlier of the two, so that no hour after onset is kept).
+    """
+    pos = df[df["SepsisLabel"] == 1]
+    first_pos = pos.groupby("patient_id")["ICULOS"].min()
+    hours = df[df["patient_id"].isin(first_pos.index)].groupby("patient_id")["ICULOS"]
+    first_hour, last_hour = hours.min(), hours.max()
+    from_first_hour = first_pos == first_hour.reindex(first_pos.index)
+    onset = (first_pos + 6).where(~from_first_hour, last_hour.reindex(first_pos.index) - 3)
+    return pd.DataFrame({"onset_iculos": onset, "positive_from_first_hour": from_first_hour})
+
+
+def early_warning_rows(df):
+    """True for the rows kept in the early-warning task: every hour of the non-septic patients and,
+    for septic patients, the hours before sepsis onset. The hours at or after onset are removed
+    (not set to 0: the patient is septic then, but an alert would no longer be early)."""
+    onset = df["patient_id"].map(sepsis_onset(df)["onset_iculos"])   # NaN for non-septic patients
+    return ~(df["ICULOS"] >= onset)                                  # comparison with NaN is False -> kept
