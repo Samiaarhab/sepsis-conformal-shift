@@ -1,0 +1,325 @@
+direction,evaluation set,method,variable,subgroup,metric,estimate,ci_low,ci_high
+A → B,A-test (internal),class-conditional,age,50-64,coverage_septic,0.937682570593963,0.9036355953039523,0.9697664788320695
+A → B,A-test (internal),class-conditional,age,50-64,coverage_non_septic,0.8811844160415337,0.8553176229318155,0.9054679942699919
+A → B,A-test (internal),class-conditional,age,50-64,uncertain,0.40506410808019966,0.38244924774060746,0.42620392543518765
+A → B,A-test (internal),class-conditional,age,65-79,coverage_septic,0.8847058823529412,0.8327969830053416,0.935411660629161
+A → B,A-test (internal),class-conditional,age,65-79,coverage_non_septic,0.8775766041655474,0.8567133893568443,0.8969789549288786
+A → B,A-test (internal),class-conditional,age,65-79,uncertain,0.4138039710053577,0.3951194760261327,0.43381341577775834
+A → B,A-test (internal),class-conditional,age,80+,coverage_septic,0.8723897911832946,0.7804941319593531,0.9492709959545859
+A → B,A-test (internal),class-conditional,age,80+,coverage_non_septic,0.9136248333978245,0.8887076335095677,0.9359755750793032
+A → B,A-test (internal),class-conditional,age,80+,uncertain,0.40692275221612495,0.38194052987660054,0.4348512780084053
+A → B,A-test (internal),class-conditional,age,<50,coverage_septic,0.9544787077826725,0.9122076733153938,0.9849546159312618
+A → B,A-test (internal),class-conditional,age,<50,coverage_non_septic,0.8924525900470918,0.8719474686015846,0.9124479449887618
+A → B,A-test (internal),class-conditional,age,<50,uncertain,0.4537980005605905,0.4300573409609526,0.4771458339025691
+A → B,A-test (internal),class-conditional,sex,female,coverage_septic,0.8995327102803738,0.8562984909392838,0.9408128884110737
+A → B,A-test (internal),class-conditional,sex,female,coverage_non_septic,0.9012360882348414,0.8836678083452296,0.9171528570221283
+A → B,A-test (internal),class-conditional,sex,female,uncertain,0.44571074916599995,0.42919670931867027,0.4623560254115667
+A → B,A-test (internal),class-conditional,sex,male,coverage_septic,0.9211267605633803,0.8850298367565554,0.9499118811646082
+A → B,A-test (internal),class-conditional,sex,male,coverage_non_septic,0.8768402548890354,0.8599044343402092,0.8934450042570949
+A → B,A-test (internal),class-conditional,sex,male,uncertain,0.39878690284487384,0.3841419075882811,0.4139500677729734
+A → B,A-test (internal),class-conditional,tests so far,few (0-14),coverage_septic,0.8158640226628895,0.7467071467195386,0.8797053544879146
+A → B,A-test (internal),class-conditional,tests so far,few (0-14),coverage_non_septic,0.9653217089291727,0.961148867596795,0.9698754600049031
+A → B,A-test (internal),class-conditional,tests so far,few (0-14),uncertain,0.35028614431474125,0.3369863726392884,0.3624285898558617
+A → B,A-test (internal),class-conditional,tests so far,many (19+),coverage_septic,0.9824817518248176,0.9635582801701222,0.9955635286619734
+A → B,A-test (internal),class-conditional,tests so far,many (19+),coverage_non_septic,0.7340700033485,0.706088796178487,0.760935587498362
+A → B,A-test (internal),class-conditional,tests so far,many (19+),uncertain,0.5671664394971982,0.5420070865938993,0.59073852249057
+A → B,A-test (internal),class-conditional,tests so far,middle (15-18),coverage_septic,0.7993874425727412,0.7186521452507828,0.875616138908031
+A → B,A-test (internal),class-conditional,tests so far,middle (15-18),coverage_non_septic,0.9555564666571001,0.9458330510503473,0.9644562144792023
+A → B,A-test (internal),class-conditional,tests so far,middle (15-18),uncertain,0.33780394060767893,0.32008179910825735,0.3542758902488677
+A → B,A-test (internal),Mondrian by age,age,50-64,coverage_septic,0.9162609542356378,0.8734260657829631,0.9548091148445337
+A → B,A-test (internal),Mondrian by age,age,50-64,coverage_non_septic,0.8762126845150362,0.8503905188538755,0.9007132205565186
+A → B,A-test (internal),Mondrian by age,age,50-64,uncertain,0.36373806040788226,0.34264726770189224,0.38501929433124066
+A → B,A-test (internal),Mondrian by age,age,65-79,coverage_septic,0.8894117647058823,0.838411232527001,0.9378376245908137
+A → B,A-test (internal),Mondrian by age,age,65-79,coverage_non_septic,0.8762513655330504,0.8551575467390832,0.8957415670464286
+A → B,A-test (internal),Mondrian by age,age,65-79,uncertain,0.4305249150821165,0.4112012654936157,0.4498453045759035
+A → B,A-test (internal),Mondrian by age,age,80+,coverage_septic,0.9071925754060325,0.8287003968253969,0.9715814925518214
+A → B,A-test (internal),Mondrian by age,age,80+,coverage_non_septic,0.904166129240294,0.8780445666182882,0.9279218421066247
+A → B,A-test (internal),Mondrian by age,age,80+,uncertain,0.5032081046855214,0.4754240190119718,0.5349211796995484
+A → B,A-test (internal),Mondrian by age,age,<50,coverage_septic,0.9001468428781204,0.8389588321015926,0.9513037699232925
+A → B,A-test (internal),Mondrian by age,age,<50,coverage_non_septic,0.9078528700521827,0.8882295296900053,0.9262607494872583
+A → B,A-test (internal),Mondrian by age,age,<50,uncertain,0.3353576878756735,0.31304341322870477,0.35615993968116405
+A → B,A-test (internal),Mondrian by sex,sex,female,coverage_septic,0.8894080996884736,0.8443817810720807,0.9306150802031743
+A → B,A-test (internal),Mondrian by sex,sex,female,coverage_non_septic,0.903006326678263,0.8853163186239337,0.9186264910566342
+A → B,A-test (internal),Mondrian by sex,sex,female,uncertain,0.4245626217036243,0.40783466366951115,0.44079520769810726
+A → B,A-test (internal),Mondrian by sex,sex,male,coverage_septic,0.9234741784037559,0.8891462611785772,0.9513055786448754
+A → B,A-test (internal),Mondrian by sex,sex,male,coverage_non_septic,0.875609756097561,0.8587229140951954,0.892278035184312
+A → B,A-test (internal),Mondrian by sex,sex,male,uncertain,0.4123456790123457,0.39725125046461857,0.42764067322045035
+A → B,A-test (internal),Mondrian by tests so far,tests so far,few (0-14),coverage_septic,0.8994334277620396,0.8409424800016709,0.9532701111837801
+A → B,A-test (internal),Mondrian by tests so far,tests so far,few (0-14),coverage_non_septic,0.9038151436216398,0.8958904678989907,0.9115959935835276
+A → B,A-test (internal),Mondrian by tests so far,tests so far,few (0-14),uncertain,0.45324559407760023,0.4409528827918393,0.4655493453001874
+A → B,A-test (internal),Mondrian by tests so far,tests so far,many (19+),coverage_septic,0.9401459854014599,0.9070373629136159,0.964136712980127
+A → B,A-test (internal),Mondrian by tests so far,tests so far,many (19+),coverage_non_septic,0.8812858240264728,0.8567918603889886,0.9040468310285925
+A → B,A-test (internal),Mondrian by tests so far,tests so far,many (19+),uncertain,0.4720581553839164,0.45351914657445336,0.4897236443820812
+A → B,A-test (internal),Mondrian by tests so far,tests so far,middle (15-18),coverage_septic,0.9295558958652373,0.8766878473099267,0.9758858070964517
+A → B,A-test (internal),Mondrian by tests so far,tests so far,middle (15-18),coverage_non_septic,0.8980750702117628,0.8865718518726321,0.9099007843344213
+A → B,A-test (internal),Mondrian by tests so far,tests so far,middle (15-18),uncertain,0.5305660072015213,0.5135114878664905,0.5474062344013451
+A → B,B-test (external),class-conditional,age,50-64,coverage_septic,0.8375184638109305,0.7717465914561097,0.8981025422249801
+A → B,B-test (external),class-conditional,age,50-64,coverage_non_septic,0.9430107759086099,0.9222896933596471,0.9615955112310249
+A → B,B-test (external),class-conditional,age,50-64,uncertain,0.37731993870253705,0.3599067097576074,0.39610781582166277
+A → B,B-test (external),class-conditional,age,65-79,coverage_septic,0.893646408839779,0.8404219195849546,0.9410960316805543
+A → B,B-test (external),class-conditional,age,65-79,coverage_non_septic,0.9284044029581187,0.9083546057436142,0.9472544775057391
+A → B,B-test (external),class-conditional,age,65-79,uncertain,0.36890764181903424,0.3513565239745878,0.3887560224240789
+A → B,B-test (external),class-conditional,age,80+,coverage_septic,0.8644688644688645,0.7637283606697177,0.9452155098297702
+A → B,B-test (external),class-conditional,age,80+,coverage_non_septic,0.9532963860986029,0.9350730552876136,0.9725560720651669
+A → B,B-test (external),class-conditional,age,80+,uncertain,0.37919863597612957,0.35068966555784326,0.4076570622448086
+A → B,B-test (external),class-conditional,age,<50,coverage_septic,0.8229166666666666,0.7364694206317243,0.8930235450653708
+A → B,B-test (external),class-conditional,age,<50,coverage_non_septic,0.9469592513274856,0.9277299279676109,0.9681010652843609
+A → B,B-test (external),class-conditional,age,<50,uncertain,0.3706135909971939,0.34859382762888946,0.39368401660067953
+A → B,B-test (external),class-conditional,sex,female,coverage_septic,0.8745724059293044,0.8275362153509183,0.9164603857637835
+A → B,B-test (external),class-conditional,sex,female,coverage_non_septic,0.947750175599547,0.9348218877879025,0.9612778446541909
+A → B,B-test (external),class-conditional,sex,female,uncertain,0.36871089215436453,0.3558736033611859,0.38405753190152425
+A → B,B-test (external),class-conditional,sex,male,coverage_septic,0.8441660140955364,0.7925303423236514,0.8904918974119775
+A → B,B-test (external),class-conditional,sex,male,coverage_non_septic,0.9332514027508814,0.9179695336949092,0.9490083248831629
+A → B,B-test (external),class-conditional,sex,male,uncertain,0.37684063886207275,0.36363818222811867,0.39107209943873966
+A → B,B-test (external),class-conditional,tests so far,few (0-14),coverage_septic,0.7627586206896552,0.6886640990133287,0.828918546208174
+A → B,B-test (external),class-conditional,tests so far,few (0-14),coverage_non_septic,0.9772072281602977,0.9709334411653503,0.983170308300931
+A → B,B-test (external),class-conditional,tests so far,few (0-14),uncertain,0.31270077096048826,0.30254229600168403,0.32393783068528714
+A → B,B-test (external),class-conditional,tests so far,many (19+),coverage_septic,0.9848484848484849,0.9636295062695924,1.0
+A → B,B-test (external),class-conditional,tests so far,many (19+),coverage_non_septic,0.7394010352477199,0.6891798206588964,0.7963233735268075
+A → B,B-test (external),class-conditional,tests so far,many (19+),uncertain,0.6491774383078731,0.6028192345469962,0.6988955096144333
+A → B,B-test (external),class-conditional,tests so far,middle (15-18),coverage_septic,0.8037676609105181,0.7304090099021586,0.8740299405727355
+A → B,B-test (external),class-conditional,tests so far,middle (15-18),coverage_non_septic,0.9278652196147509,0.90554357892849,0.9491431469514261
+A → B,B-test (external),class-conditional,tests so far,middle (15-18),uncertain,0.40976698758197294,0.38982901664744224,0.4313973223099633
+A → B,B-test (external),risk-weighted class-conditional,age,50-64,coverage_septic,0.9098966026587888,0.8555700111056895,0.9552670705226616
+A → B,B-test (external),risk-weighted class-conditional,age,50-64,coverage_non_septic,0.917031982205714,0.8949952393328956,0.9373624166424378
+A → B,B-test (external),risk-weighted class-conditional,age,50-64,uncertain,0.46460497190532946,0.4461860342167652,0.48455452635008567
+A → B,B-test (external),risk-weighted class-conditional,age,65-79,coverage_septic,0.9433701657458563,0.9033854851113123,0.9772103545468032
+A → B,B-test (external),risk-weighted class-conditional,age,65-79,coverage_non_septic,0.9006292656033156,0.8793850234069077,0.9208926558592059
+A → B,B-test (external),risk-weighted class-conditional,age,65-79,uncertain,0.44825128926394747,0.4299719484773575,0.4691555999916846
+A → B,B-test (external),risk-weighted class-conditional,age,80+,coverage_septic,0.9010989010989011,0.8307654723127036,0.9573903837907376
+A → B,B-test (external),risk-weighted class-conditional,age,80+,coverage_non_septic,0.9297425239579725,0.9071327955230999,0.9522088671688623
+A → B,B-test (external),risk-weighted class-conditional,age,80+,uncertain,0.4759874964478545,0.4451824728634858,0.5091836647881428
+A → B,B-test (external),risk-weighted class-conditional,age,<50,coverage_septic,0.8875,0.8127255247467695,0.9469326181696279
+A → B,B-test (external),risk-weighted class-conditional,age,<50,coverage_non_septic,0.9202921935048552,0.8987884059167396,0.943732567896324
+A → B,B-test (external),risk-weighted class-conditional,age,<50,uncertain,0.4580958717852287,0.43681486308705286,0.48093524051452113
+A → B,B-test (external),risk-weighted class-conditional,sex,female,coverage_septic,0.9372862029646523,0.8998760037890835,0.967505046583851
+A → B,B-test (external),risk-weighted class-conditional,sex,female,coverage_non_septic,0.9215320881294706,0.9067899273453551,0.9373612626191813
+A → B,B-test (external),risk-weighted class-conditional,sex,female,uncertain,0.4546702907783346,0.4401360446759928,0.4696081839260728
+A → B,B-test (external),risk-weighted class-conditional,sex,male,coverage_septic,0.8997650743931088,0.8597526693213724,0.9379493941444211
+A → B,B-test (external),risk-weighted class-conditional,sex,male,coverage_non_septic,0.9065370673816973,0.8900150921400655,0.9233808741328237
+A → B,B-test (external),risk-weighted class-conditional,sex,male,uncertain,0.4622218420441631,0.44805912352068555,0.47828357322693016
+A → B,B-test (external),risk-weighted class-conditional,tests so far,few (0-14),coverage_septic,0.8717241379310345,0.8132409643879496,0.9234580252283602
+A → B,B-test (external),risk-weighted class-conditional,tests so far,few (0-14),coverage_non_septic,0.9639198713735325,0.957179677212248,0.9700428032049737
+A → B,B-test (external),risk-weighted class-conditional,tests so far,few (0-14),uncertain,0.42484139094121426,0.4135194235378683,0.4364581335285876
+A → B,B-test (external),risk-weighted class-conditional,tests so far,many (19+),coverage_septic,0.9911616161616161,0.9783732163268316,1.0
+A → B,B-test (external),risk-weighted class-conditional,tests so far,many (19+),coverage_non_septic,0.6388957357653439,0.5891445967020235,0.6934695830863068
+A → B,B-test (external),risk-weighted class-conditional,tests so far,many (19+),uncertain,0.5830199764982373,0.5383544698143216,0.6336421317517997
+A → B,B-test (external),risk-weighted class-conditional,tests so far,middle (15-18),coverage_septic,0.869701726844584,0.8051841743400177,0.9273551245343091
+A → B,B-test (external),risk-weighted class-conditional,tests so far,middle (15-18),coverage_non_septic,0.8984317290755156,0.8742570076941346,0.9214746901258105
+A → B,B-test (external),risk-weighted class-conditional,tests so far,middle (15-18),uncertain,0.49387470350216267,0.4718573895301489,0.5178790902224223
+A → B,B-test (external),local class-conditional,age,50-64,coverage_septic,0.880354505169867,0.8177765293383271,0.9338657243816254
+A → B,B-test (external),local class-conditional,age,50-64,coverage_non_septic,0.9093009696158249,0.886749743129002,0.930012865385305
+A → B,B-test (external),local class-conditional,age,50-64,uncertain,0.40615954367444235,0.38828114360196575,0.4246163648247959
+A → B,B-test (external),local class-conditional,age,65-79,coverage_septic,0.9350828729281768,0.8900738906088751,0.9715653013499628
+A → B,B-test (external),local class-conditional,age,65-79,coverage_non_septic,0.8923784718921693,0.8708039330477153,0.9129407056972311
+A → B,B-test (external),local class-conditional,age,65-79,uncertain,0.3905672761368964,0.3732983550636368,0.4105771392931306
+A → B,B-test (external),local class-conditional,age,80+,coverage_septic,0.8937728937728938,0.8228333997807236,0.9517176643022582
+A → B,B-test (external),local class-conditional,age,80+,coverage_non_septic,0.9212562059808336,0.898215851007742,0.9446298860448475
+A → B,B-test (external),local class-conditional,age,80+,uncertain,0.41426541631145214,0.3862479754652681,0.4442109349687635
+A → B,B-test (external),local class-conditional,age,<50,coverage_septic,0.85625,0.7741010903217123,0.9210569503627778
+A → B,B-test (external),local class-conditional,age,<50,coverage_non_septic,0.9121952650570598,0.8901137711243604,0.9363450494361627
+A → B,B-test (external),local class-conditional,age,<50,uncertain,0.39827002632568637,0.3771401138661841,0.4203617341869162
+A → B,B-test (external),local class-conditional,sex,female,coverage_septic,0.9144811858608894,0.8740058758954028,0.9504465525315695
+A → B,B-test (external),local class-conditional,sex,female,coverage_non_septic,0.9132466564412781,0.8982321492969031,0.9292066334942665
+A → B,B-test (external),local class-conditional,sex,female,uncertain,0.39566522268467397,0.38232036993269,0.41004040145254417
+A → B,B-test (external),local class-conditional,sex,male,coverage_septic,0.8817541111981206,0.838294308878886,0.9220541455673534
+A → B,B-test (external),local class-conditional,sex,male,coverage_non_septic,0.8986295248026218,0.8821122500740043,0.9159376426289909
+A → B,B-test (external),local class-conditional,sex,male,uncertain,0.40346803856634855,0.38987026819399506,0.4187955976365048
+A → B,B-test (external),local class-conditional,tests so far,few (0-14),coverage_septic,0.8289655172413793,0.7644010877814319,0.8841555438192177
+A → B,B-test (external),local class-conditional,tests so far,few (0-14),coverage_non_septic,0.9590761545540039,0.9521820121407204,0.9655832389871271
+A → B,B-test (external),local class-conditional,tests so far,few (0-14),uncertain,0.36301397365884996,0.3525016951970681,0.3738252217842844
+A → B,B-test (external),local class-conditional,tests so far,many (19+),coverage_septic,0.9911616161616161,0.9783732163268316,1.0
+A → B,B-test (external),local class-conditional,tests so far,many (19+),coverage_non_septic,0.6111042642346561,0.5629544346591631,0.6645789790748236
+A → B,B-test (external),local class-conditional,tests so far,many (19+),uncertain,0.5422444183313748,0.5001829369149611,0.5907570996384617
+A → B,B-test (external),local class-conditional,tests so far,middle (15-18),coverage_septic,0.8508634222919937,0.7805629942776314,0.9140357978053606
+A → B,B-test (external),local class-conditional,tests so far,middle (15-18),coverage_non_septic,0.8903346781067106,0.866420148396346,0.9140519244513484
+A → B,B-test (external),local class-conditional,tests so far,middle (15-18),uncertain,0.43463094739779545,0.414273847594776,0.4580543776337272
+A → B,B-test (external),Mondrian by age,age,50-64,coverage_septic,0.8138847858197932,0.73567932410525,0.885028901233927
+A → B,B-test (external),Mondrian by age,age,50-64,coverage_non_septic,0.9407217051417712,0.9198346368820138,0.9596420806038869
+A → B,B-test (external),Mondrian by age,age,50-64,uncertain,0.3340498893240252,0.31683043151450724,0.35194131392222044
+A → B,B-test (external),Mondrian by age,age,65-79,coverage_septic,0.9060773480662984,0.854788975375326,0.9503214424987465
+A → B,B-test (external),Mondrian by age,age,65-79,coverage_non_septic,0.9280241820497709,0.9079029198619416,0.9470644879844394
+A → B,B-test (external),Mondrian by age,age,65-79,uncertain,0.3893108298171589,0.3715437950556584,0.4091812460109906
+A → B,B-test (external),Mondrian by age,age,80+,coverage_septic,0.9157509157509157,0.8494137764611902,0.9677561335756475
+A → B,B-test (external),Mondrian by age,age,80+,coverage_non_septic,0.9486202517030367,0.9297791386164803,0.9689003105910198
+A → B,B-test (external),Mondrian by age,age,80+,uncertain,0.514919011082694,0.4845537854560501,0.5481815989967979
+A → B,B-test (external),Mondrian by age,age,<50,coverage_septic,0.7020833333333333,0.5965320882287741,0.7963300145587752
+A → B,B-test (external),Mondrian by age,age,<50,coverage_non_septic,0.9537360283979229,0.9353046343207027,0.9734826187083839
+A → B,B-test (external),Mondrian by age,age,<50,uncertain,0.2299013509995082,0.21082270793324115,0.24937407609949253
+A → B,B-test (external),Mondrian by sex,sex,female,coverage_septic,0.8540478905359179,0.7997197884835753,0.9026533758361204
+A → B,B-test (external),Mondrian by sex,sex,female,coverage_non_septic,0.9485529163859463,0.9356332722711459,0.9619848169137958
+A → B,B-test (external),Mondrian by sex,sex,female,uncertain,0.3440357881027209,0.3308933220280076,0.35898978010196286
+A → B,B-test (external),Mondrian by sex,sex,male,coverage_septic,0.8551292090837901,0.8055112037125316,0.897685399222616
+A → B,B-test (external),Mondrian by sex,sex,male,coverage_non_septic,0.9326679576940266,0.9174530966279214,0.9484480814589584
+A → B,B-test (external),Mondrian by sex,sex,male,uncertain,0.39430303178424353,0.380944503121782,0.40864908289989094
+A → B,B-test (external),Mondrian by tests so far,tests so far,few (0-14),coverage_septic,0.903448275862069,0.8535911627735068,0.945706381599438
+A → B,B-test (external),Mondrian by tests so far,tests so far,few (0-14),coverage_non_septic,0.9431090796938043,0.9358305592558006,0.9501520585506917
+A → B,B-test (external),Mondrian by tests so far,tests so far,few (0-14),uncertain,0.46966350787022165,0.4579877863896155,0.4814788525137176
+A → B,B-test (external),Mondrian by tests so far,tests so far,many (19+),coverage_septic,0.9027777777777778,0.8469498463864628,0.9530985938165571
+A → B,B-test (external),Mondrian by tests so far,tests so far,many (19+),coverage_non_septic,0.8839659847177718,0.845954937370692,0.9270104451984672
+A → B,B-test (external),Mondrian by tests so far,tests so far,many (19+),uncertain,0.5250293772032902,0.49294997323503703,0.5606982010873838
+A → B,B-test (external),Mondrian by tests so far,tests so far,middle (15-18),coverage_septic,0.9497645211930926,0.9067201834862386,0.9846627073295638
+A → B,B-test (external),Mondrian by tests so far,tests so far,middle (15-18),coverage_non_septic,0.8619239729530087,0.8375327612112613,0.8875283593168919
+A → B,B-test (external),Mondrian by tests so far,tests so far,middle (15-18),uncertain,0.6520999023301242,0.6287273296251631,0.6776165868025695
+B → A,B-test (internal),class-conditional,age,50-64,coverage_septic,0.9084194977843427,0.8501375517227253,0.9578321510430094
+B → A,B-test (internal),class-conditional,age,50-64,coverage_non_septic,0.9023041872719028,0.8806944542378861,0.9230215438864087
+B → A,B-test (internal),class-conditional,age,50-64,uncertain,0.2968457347182019,0.2813645433472054,0.31341807699938107
+B → A,B-test (internal),class-conditional,age,65-79,coverage_septic,0.9516574585635359,0.9115941479180144,0.9821565293893855
+B → A,B-test (internal),class-conditional,age,65-79,coverage_non_septic,0.897169255337351,0.8781577867732963,0.9145525727912904
+B → A,B-test (internal),class-conditional,age,65-79,uncertain,0.3068917018284107,0.2916898485196258,0.3229309383275027
+B → A,B-test (internal),class-conditional,age,80+,coverage_septic,0.8864468864468864,0.791818060379375,0.9549990568626106
+B → A,B-test (internal),class-conditional,age,80+,coverage_non_septic,0.9031289689412308,0.8791193973764403,0.9261332081020545
+B → A,B-test (internal),class-conditional,age,80+,uncertain,0.32986643932935494,0.3019578805594654,0.3575204255377728
+B → A,B-test (internal),class-conditional,age,<50,coverage_septic,0.8770833333333333,0.7900025208713318,0.9454938258567768
+B → A,B-test (internal),class-conditional,age,<50,coverage_non_septic,0.8999031888989938,0.8790337532504465,0.9196424997806972
+B → A,B-test (internal),class-conditional,age,<50,uncertain,0.30945699655741027,0.2910346386188134,0.3291601468557993
+B → A,B-test (internal),class-conditional,sex,female,coverage_septic,0.9144811858608894,0.8623422724630115,0.9541536069198435
+B → A,B-test (internal),class-conditional,sex,female,coverage_non_septic,0.9101217012370809,0.8963452606664927,0.923166854799646
+B → A,B-test (internal),class-conditional,sex,female,uncertain,0.30266995101786576,0.28853047436066387,0.31581094977813573
+B → A,B-test (internal),class-conditional,sex,male,coverage_septic,0.9122944400939702,0.8723025665894355,0.9450922464002507
+B → A,B-test (internal),class-conditional,sex,male,coverage_non_septic,0.891342668454243,0.8755475436091654,0.9072874239346137
+B → A,B-test (internal),class-conditional,sex,male,uncertain,0.3107914899857026,0.2981029441090312,0.3234963343118435
+B → A,B-test (internal),class-conditional,tests so far,few (0-14),coverage_septic,0.8165517241379311,0.7446402795319852,0.8750036464410735
+B → A,B-test (internal),class-conditional,tests so far,few (0-14),coverage_non_septic,0.9628783205751787,0.9584090378754222,0.966976283265017
+B → A,B-test (internal),class-conditional,tests so far,few (0-14),uncertain,0.2407143430774173,0.23019842605016458,0.2504778233268156
+B → A,B-test (internal),class-conditional,tests so far,many (19+),coverage_septic,1.0,1.0,1.0
+B → A,B-test (internal),class-conditional,tests so far,many (19+),coverage_non_septic,0.5627927039684496,0.5177191436906736,0.6102871830999139
+B → A,B-test (internal),class-conditional,tests so far,many (19+),uncertain,0.4575205640423032,0.42055433439084583,0.4975425525400184
+B → A,B-test (internal),class-conditional,tests so far,middle (15-18),coverage_septic,0.9152276295133438,0.8668628246753247,0.9582105122672776
+B → A,B-test (internal),class-conditional,tests so far,middle (15-18),coverage_non_septic,0.8790556281606909,0.8585100690481117,0.9004710705886451
+B → A,B-test (internal),class-conditional,tests so far,middle (15-18),uncertain,0.41989674898841917,0.39965703516201806,0.43969074960061527
+B → A,B-test (internal),Mondrian by age,age,50-64,coverage_septic,0.9084194977843427,0.8501375517227253,0.9578321510430094
+B → A,B-test (internal),Mondrian by age,age,50-64,coverage_non_septic,0.8947243397326539,0.8726779454111322,0.9161541645753343
+B → A,B-test (internal),Mondrian by age,age,50-64,uncertain,0.29531329814404905,0.28019950759586393,0.3118410372653528
+B → A,B-test (internal),Mondrian by age,age,65-79,coverage_septic,0.9530386740331491,0.913326248138538,0.983274522838202
+B → A,B-test (internal),Mondrian by age,age,65-79,coverage_non_septic,0.8952301287047775,0.8760269859001257,0.9127821485971301
+B → A,B-test (internal),Mondrian by age,age,65-79,uncertain,0.3110548523206751,0.29626434039710786,0.3268270429125795
+B → A,B-test (internal),Mondrian by age,age,80+,coverage_septic,0.8791208791208791,0.781707534505181,0.9519307324840763
+B → A,B-test (internal),Mondrian by age,age,80+,coverage_non_septic,0.8859831428241542,0.860421340341707,0.9101090669942568
+B → A,B-test (internal),Mondrian by age,age,80+,uncertain,0.2651889741403808,0.24074503644635498,0.2913278671886896
+B → A,B-test (internal),Mondrian by age,age,<50,coverage_septic,0.8875,0.8046644080844172,0.9516542139868499
+B → A,B-test (internal),Mondrian by age,age,<50,coverage_non_septic,0.9174171971719424,0.8983895483174951,0.9355762933959149
+B → A,B-test (internal),Mondrian by age,age,<50,uncertain,0.3435936008331646,0.3242957022503535,0.3647206949878743
+B → A,B-test (internal),Mondrian by sex,sex,female,coverage_septic,0.935005701254276,0.8909249057147844,0.9682193386034559
+B → A,B-test (internal),Mondrian by sex,sex,female,coverage_non_septic,0.9020082854316882,0.8877088744534842,0.9156798856081545
+B → A,B-test (internal),Mondrian by sex,sex,female,uncertain,0.3520484724935587,0.33809720768162704,0.36635402815557094
+B → A,B-test (internal),Mondrian by sex,sex,male,coverage_septic,0.8684416601409554,0.8246958509630065,0.9096823290742926
+B → A,B-test (internal),Mondrian by sex,sex,male,coverage_non_septic,0.8968543621828293,0.8808828083859497,0.9124268086656566
+B → A,B-test (internal),Mondrian by sex,sex,male,uncertain,0.23326775261813693,0.22211658361790015,0.2449863652563828
+B → A,B-test (internal),Mondrian by tests so far,tests so far,few (0-14),coverage_septic,0.9117241379310345,0.8566008914663488,0.9550251316649369
+B → A,B-test (internal),Mondrian by tests so far,tests so far,few (0-14),coverage_non_septic,0.895733686584219,0.888018425769213,0.9031341004418079
+B → A,B-test (internal),Mondrian by tests so far,tests so far,few (0-14),uncertain,0.36087576292964985,0.3518233948217048,0.3698058256185151
+B → A,B-test (internal),Mondrian by tests so far,tests so far,many (19+),coverage_septic,0.8914141414141414,0.8310909283723186,0.9446171761280932
+B → A,B-test (internal),Mondrian by tests so far,tests so far,many (19+),coverage_non_septic,0.9046709391175746,0.8739111269022065,0.9316567618869451
+B → A,B-test (internal),Mondrian by tests so far,tests so far,many (19+),uncertain,0.3945945945945946,0.3612317484967165,0.42685113794045076
+B → A,B-test (internal),Mondrian by tests so far,tests so far,middle (15-18),coverage_septic,0.8492935635792779,0.7858401831358455,0.9108110436318215
+B → A,B-test (internal),Mondrian by tests so far,tests so far,middle (15-18),coverage_non_septic,0.9033751917722598,0.8844421825290126,0.9220911263288616
+B → A,B-test (internal),Mondrian by tests so far,tests so far,middle (15-18),uncertain,0.32716617831728756,0.3089614606857654,0.34534335213447426
+B → A,A-test (external),class-conditional,age,50-64,coverage_septic,0.9552093476144109,0.9229915344494655,0.9822342528124571
+B → A,A-test (external),class-conditional,age,50-64,coverage_non_septic,0.8123941307169413,0.7879125160807461,0.8350723100283225
+B → A,A-test (external),class-conditional,age,50-64,uncertain,0.461363049651493,0.4421783398547407,0.4790470736345555
+B → A,A-test (external),class-conditional,age,65-79,coverage_septic,0.9372549019607843,0.9018862868945855,0.9662948022422666
+B → A,A-test (external),class-conditional,age,65-79,coverage_non_septic,0.7943193825104318,0.7741468787548195,0.8134116522015447
+B → A,A-test (external),class-conditional,age,65-79,uncertain,0.4786742304863956,0.4625804499146318,0.4946561847347239
+B → A,A-test (external),class-conditional,age,80+,coverage_septic,0.9303944315545244,0.856153459372486,0.9909372383794999
+B → A,A-test (external),class-conditional,age,80+,coverage_non_septic,0.8070424351863794,0.7778061522149812,0.8354604446572664
+B → A,A-test (external),class-conditional,age,80+,uncertain,0.4928239763613339,0.46990860949308316,0.51854717728039
+B → A,A-test (external),class-conditional,age,<50,coverage_septic,0.9368575624082232,0.8924501215364661,0.974868259439756
+B → A,A-test (external),class-conditional,age,<50,coverage_non_septic,0.7690912562046582,0.7469077938298655,0.7907302168206989
+B → A,A-test (external),class-conditional,age,<50,uncertain,0.4488461179108661,0.4292200059604489,0.46872008216463174
+B → A,A-test (external),class-conditional,sex,female,coverage_septic,0.926791277258567,0.8903820009570995,0.9617893839532082
+B → A,A-test (external),class-conditional,sex,female,coverage_non_septic,0.8098302110432092,0.792357334416032,0.8266758139197558
+B → A,A-test (external),class-conditional,sex,female,uncertain,0.4828143161199752,0.4675139456038566,0.49706992355418295
+B → A,A-test (external),class-conditional,sex,male,coverage_septic,0.9507042253521126,0.927091683332467,0.9705516679286904
+B → A,A-test (external),class-conditional,sex,male,coverage_non_septic,0.78681608437706,0.7704754692047144,0.8031754800842168
+B → A,A-test (external),class-conditional,sex,male,uncertain,0.4604079441760601,0.4470857146129187,0.4738521426252779
+B → A,A-test (external),class-conditional,tests so far,few (0-14),coverage_septic,0.8186968838526912,0.7444928571428572,0.8844120776046192
+B → A,A-test (external),class-conditional,tests so far,few (0-14),coverage_non_septic,0.8785816809313699,0.8715873896033609,0.8856941631441604
+B → A,A-test (external),class-conditional,tests so far,few (0-14),uncertain,0.39335655156723076,0.38217344697472067,0.40513440450861393
+B → A,A-test (external),class-conditional,tests so far,many (19+),coverage_septic,0.9965936739659368,0.9925922490208204,0.9994557963536291
+B → A,A-test (external),class-conditional,tests so far,many (19+),coverage_non_septic,0.6141346097027713,0.5906326642616898,0.6383938969620643
+B → A,A-test (external),class-conditional,tests so far,many (19+),uncertain,0.504486597001363,0.4842001596784625,0.5258873307275861
+B → A,A-test (external),class-conditional,tests so far,middle (15-18),coverage_septic,0.9019908116385911,0.8469196553368524,0.9508482425228156
+B → A,A-test (external),class-conditional,tests so far,middle (15-18),coverage_non_septic,0.8910231442569853,0.8793441618731793,0.9012034519964001
+B → A,A-test (external),class-conditional,tests so far,middle (15-18),uncertain,0.5208358619573573,0.5047813687827994,0.5353981242850825
+B → A,A-test (external),risk-weighted class-conditional,age,50-64,coverage_septic,0.8773125608568647,0.8225022300651568,0.9240641025641025
+B → A,A-test (external),risk-weighted class-conditional,age,50-64,coverage_non_septic,0.8998394086719317,0.879727733440411,0.9174341789781133
+B → A,A-test (external),risk-weighted class-conditional,age,50-64,uncertain,0.3586180191033474,0.3426957704515082,0.3747122887375436
+B → A,A-test (external),risk-weighted class-conditional,age,65-79,coverage_septic,0.8156862745098039,0.7594357263743238,0.8664316723695467
+B → A,A-test (external),risk-weighted class-conditional,age,65-79,coverage_non_septic,0.8840237110263436,0.8652530518926036,0.900057404066353
+B → A,A-test (external),risk-weighted class-conditional,age,65-79,uncertain,0.3640963686661764,0.3497123120576363,0.37911989342064384
+B → A,A-test (external),risk-weighted class-conditional,age,80+,coverage_septic,0.8491879350348028,0.7611789120694868,0.930793761830302
+B → A,A-test (external),risk-weighted class-conditional,age,80+,coverage_non_septic,0.8944064663141149,0.8704635118950727,0.9176126939002999
+B → A,A-test (external),risk-weighted class-conditional,age,80+,uncertain,0.38113127902068383,0.3605433198810538,0.40405965425797236
+B → A,A-test (external),risk-weighted class-conditional,age,<50,coverage_septic,0.8634361233480177,0.8009287004952169,0.9244603722466551
+B → A,A-test (external),risk-weighted class-conditional,age,<50,coverage_non_septic,0.8731067837597047,0.8543370813424024,0.8909593479051041
+B → A,A-test (external),risk-weighted class-conditional,age,<50,uncertain,0.37310411411130834,0.35479414109663276,0.3929293155533303
+B → A,A-test (external),risk-weighted class-conditional,sex,female,coverage_septic,0.8271028037383178,0.7719090003938903,0.8776251129874997
+B → A,A-test (external),risk-weighted class-conditional,sex,female,coverage_non_septic,0.9012360882348414,0.8875460805561457,0.9136730709414865
+B → A,A-test (external),risk-weighted class-conditional,sex,female,uncertain,0.376530257973946,0.36269332379915914,0.3889749872199652
+B → A,A-test (external),risk-weighted class-conditional,sex,male,coverage_septic,0.8605633802816901,0.8219588692877521,0.8972168488327794
+B → A,A-test (external),risk-weighted class-conditional,sex,male,coverage_non_septic,0.8785212041309602,0.8649979259472883,0.8916019503963108
+B → A,A-test (external),risk-weighted class-conditional,sex,male,uncertain,0.35995705850778315,0.3483814506272799,0.3717410037088211
+B → A,A-test (external),risk-weighted class-conditional,tests so far,few (0-14),coverage_septic,0.6090651558073654,0.5182035372985309,0.693300074879346
+B → A,A-test (external),risk-weighted class-conditional,tests so far,few (0-14),coverage_non_septic,0.9502418797512094,0.9459095850439555,0.9545175728020857
+B → A,A-test (external),risk-weighted class-conditional,tests so far,few (0-14),uncertain,0.290047078177777,0.27966940919940075,0.30061917522653236
+B → A,A-test (external),risk-weighted class-conditional,tests so far,many (19+),coverage_septic,0.9591240875912409,0.9371959170367956,0.9751784292788352
+B → A,A-test (external),risk-weighted class-conditional,tests so far,many (19+),coverage_non_septic,0.7598140597608777,0.7361907482020024,0.7829916470307576
+B → A,A-test (external),risk-weighted class-conditional,tests so far,many (19+),uncertain,0.4858965621687112,0.4693150276775249,0.5019032477868306
+B → A,A-test (external),risk-weighted class-conditional,tests so far,middle (15-18),coverage_septic,0.7565084226646248,0.6732311762104046,0.8380729313940336
+B → A,A-test (external),risk-weighted class-conditional,tests so far,middle (15-18),coverage_non_septic,0.9493450318771652,0.9419654826416505,0.9560290463250375
+B → A,A-test (external),risk-weighted class-conditional,tests so far,middle (15-18),uncertain,0.3283974592385807,0.3143681424162285,0.34289073416010674
+B → A,A-test (external),local class-conditional,age,50-64,coverage_septic,0.9386562804284323,0.9004971405445251,0.9730801435406699
+B → A,A-test (external),local class-conditional,age,50-64,coverage_non_septic,0.9043491651450821,0.8847958745504474,0.9212767283100661
+B → A,A-test (external),local class-conditional,age,50-64,uncertain,0.4901256346269684,0.4714639834503353,0.508164694654126
+B → A,A-test (external),local class-conditional,age,65-79,coverage_septic,0.9074509803921569,0.8663044280806073,0.9419955224107358
+B → A,A-test (external),local class-conditional,age,65-79,coverage_non_septic,0.88823223911603,0.8696693126532232,0.9037731102877252
+B → A,A-test (external),local class-conditional,age,65-79,uncertain,0.5030115208180131,0.48630670862327724,0.5195657210953841
+B → A,A-test (external),local class-conditional,age,80+,coverage_septic,0.9048723897911833,0.8215199662542182,0.9744284166129694
+B → A,A-test (external),local class-conditional,age,80+,coverage_non_septic,0.8986198890751967,0.8745696243149651,0.9213028197430434
+B → A,A-test (external),local class-conditional,age,80+,uncertain,0.5218235542422963,0.4992227525396636,0.5476147529224751
+B → A,A-test (external),local class-conditional,age,<50,coverage_septic,0.920704845814978,0.8721354091979925,0.9630787269681742
+B → A,A-test (external),local class-conditional,age,<50,coverage_non_septic,0.8780068728522337,0.8596962949644191,0.895657536544351
+B → A,A-test (external),local class-conditional,age,<50,uncertain,0.50007785979009,0.4790307644915761,0.5214499422792106
+B → A,A-test (external),local class-conditional,sex,female,coverage_septic,0.897196261682243,0.8531880426203631,0.938338418205899
+B → A,A-test (external),local class-conditional,sex,female,coverage_non_septic,0.905130612810369,0.8917167724390995,0.9173988903343993
+B → A,A-test (external),local class-conditional,sex,female,uncertain,0.5135779733421891,0.49825244645584926,0.527227139416504
+B → A,A-test (external),local class-conditional,sex,male,coverage_septic,0.9323943661971831,0.9075582716765801,0.9564184963416514
+B → A,A-test (external),local class-conditional,sex,male,coverage_non_septic,0.8833443199296858,0.8702285268570852,0.8959086136736002
+B → A,A-test (external),local class-conditional,sex,male,uncertain,0.4928395061728395,0.47935640883219816,0.5063850050936981
+B → A,A-test (external),local class-conditional,tests so far,few (0-14),coverage_septic,0.7620396600566572,0.6853371911485202,0.8314172186123406
+B → A,A-test (external),local class-conditional,tests so far,few (0-14),coverage_non_septic,0.9531125405347934,0.9490263564126115,0.9572307099709605
+B → A,A-test (external),local class-conditional,tests so far,few (0-14),uncertain,0.4038922627277341,0.391899162544524,0.4164252715858281
+B → A,A-test (external),local class-conditional,tests so far,many (19+),coverage_septic,0.991727493917275,0.9842558708462684,0.9975566518829655
+B → A,A-test (external),local class-conditional,tests so far,many (19+),coverage_non_septic,0.7679095511040201,0.744969679646771,0.7906284632625417
+B → A,A-test (external),local class-conditional,tests so far,many (19+),uncertain,0.6132818415871574,0.5930154473403079,0.6330705432477671
+B → A,A-test (external),local class-conditional,tests so far,middle (15-18),coverage_septic,0.8606431852986217,0.7953416636252457,0.9205666124295578
+B → A,A-test (external),local class-conditional,tests so far,middle (15-18),coverage_non_septic,0.9517845062626843,0.9444086436397754,0.9582682192504465
+B → A,A-test (external),local class-conditional,tests so far,middle (15-18),uncertain,0.4947404620301817,0.47879584759351895,0.5099665253878646
+B → A,A-test (external),Mondrian by age,age,50-64,coverage_septic,0.9561830574488802,0.9236188973967366,0.9830671104510588
+B → A,A-test (external),Mondrian by age,age,50-64,coverage_non_septic,0.7978309171304749,0.7733110900822293,0.8211390063815371
+B → A,A-test (external),Mondrian by age,age,50-64,uncertain,0.45258583598657603,0.4335149048111675,0.4701340913379844
+B → A,A-test (external),Mondrian by age,age,65-79,coverage_septic,0.9372549019607843,0.9018862868945855,0.9662948022422666
+B → A,A-test (external),Mondrian by age,age,65-79,coverage_non_septic,0.7905764788051362,0.7700952051006728,0.8096597365591949
+B → A,A-test (external),Mondrian by age,age,65-79,uncertain,0.48158069825261757,0.466099708056773,0.4977150565425965
+B → A,A-test (external),Mondrian by age,age,80+,coverage_septic,0.9071925754060325,0.8254095441595442,0.9760947442411089
+B → A,A-test (external),Mondrian by age,age,80+,coverage_non_septic,0.7783223698353325,0.748187508088466,0.808019777596956
+B → A,A-test (external),Mondrian by age,age,80+,uncertain,0.41701139721401437,0.3960103529748998,0.44091451398174486
+B → A,A-test (external),Mondrian by age,age,<50,coverage_septic,0.9456681350954479,0.9030693848866794,0.9806907182247027
+B → A,A-test (external),Mondrian by age,age,<50,coverage_non_septic,0.8032009672903143,0.7823943399099849,0.8235227085050709
+B → A,A-test (external),Mondrian by age,age,<50,uncertain,0.49668317294216574,0.47589943008096447,0.5174488692763949
+B → A,A-test (external),Mondrian by sex,sex,female,coverage_septic,0.9478193146417445,0.9138705136763394,0.9760028662420382
+B → A,A-test (external),Mondrian by sex,sex,female,coverage_non_septic,0.7943906531410188,0.7767639597110517,0.8116491184755903
+B → A,A-test (external),Mondrian by sex,sex,female,uncertain,0.5177291047141758,0.5022688898280231,0.53251767387335
+B → A,A-test (external),Mondrian by sex,sex,male,coverage_septic,0.9187793427230047,0.8889891509613658,0.9448625426355539
+B → A,A-test (external),Mondrian by sex,sex,male,coverage_non_septic,0.79780268072951,0.7819146543668334,0.8134679123382582
+B → A,A-test (external),Mondrian by sex,sex,male,uncertain,0.37223832528180356,0.36003600786703255,0.38437206489770387
+B → A,A-test (external),Mondrian by tests so far,tests so far,few (0-14),coverage_septic,0.93342776203966,0.8824453868408562,0.9729356218829903
+B → A,A-test (external),Mondrian by tests so far,tests so far,few (0-14),coverage_non_septic,0.724221643364698,0.713605099896914,0.7358453161734911
+B → A,A-test (external),Mondrian by tests so far,tests so far,few (0-14),uncertain,0.41248534276063636,0.4029077901703384,0.4230341092402386
+B → A,A-test (external),Mondrian by tests so far,tests so far,many (19+),coverage_septic,0.7961070559610706,0.7504617753545034,0.8399652717549954
+B → A,A-test (external),Mondrian by tests so far,tests so far,many (19+),coverage_non_septic,0.9187299336209104,0.9043141272811018,0.9318113033266701
+B → A,A-test (external),Mondrian by tests so far,tests so far,many (19+),uncertain,0.35962819930334694,0.34351230624806883,0.3757557669074192
+B → A,A-test (external),Mondrian by tests so far,tests so far,middle (15-18),coverage_septic,0.8238897396630934,0.749575279341,0.8949807692307692
+B → A,A-test (external),Mondrian by tests so far,tests so far,middle (15-18),coverage_non_septic,0.9173858674483918,0.9077466487275229,0.9259504188804355
+B → A,A-test (external),Mondrian by tests so far,tests so far,middle (15-18),uncertain,0.3951531334708905,0.3802748199126255,0.4093331231748193

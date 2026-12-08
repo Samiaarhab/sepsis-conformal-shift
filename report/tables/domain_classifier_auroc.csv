@@ -1,0 +1,6 @@
+,AUROC
+(a) physiology,0.9762783061852294
+(b) + measurement habits,0.999595724112937
+(c) all inputs,0.9997365832907215
+"risk score only, A → B",0.5545629858474951
+"risk score only, B → A",0.6738103227171325

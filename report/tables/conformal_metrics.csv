@@ -1,0 +1,161 @@
+direction,evaluation set,method,metric,estimate,ci_low,ci_high
+A → B,A-test (internal),split (marginal),coverage,0.8887055590757668,0.8762255885761187,0.9002612829694454
+A → B,A-test (internal),split (marginal),coverage_septic,0.0,0.0,0.0
+A → B,A-test (internal),split (marginal),coverage_non_septic,0.9081566580973568,0.8958957047264446,0.9193841082637656
+A → B,A-test (internal),split (marginal),mean_set_size,0.8992452806514551,0.8868008006929358,0.9110605554899611
+A → B,A-test (internal),split (marginal),share_{0},0.8992452806514551,0.8868008006929358,0.9110605554899611
+A → B,A-test (internal),split (marginal),share_{1},0.0,0.0,0.0
+A → B,A-test (internal),split (marginal),"share_{0,1} (uncertain)",0.0,0.0,0.0
+A → B,A-test (internal),split (marginal),share_empty,0.10075471934854482,0.08893944451003878,0.11319919930706414
+A → B,A-test (internal),class-conditional,coverage,0.8875574822612722,0.8757440041457794,0.8990952888100109
+A → B,A-test (internal),class-conditional,coverage_septic,0.9130052724077329,0.8840842245989304,0.9358056604388671
+A → B,A-test (internal),class-conditional,coverage_non_septic,0.8870005064654481,0.8748252917227992,0.8988570063632771
+A → B,A-test (internal),class-conditional,mean_set_size,1.4182889263913374,1.4066316242880725,1.4291176252696922
+A → B,A-test (internal),class-conditional,share_{0},0.4590864319905644,0.44515329150411453,0.4725599788393121
+A → B,A-test (internal),class-conditional,share_{1},0.1226246416180982,0.11032422760020737,0.13539333853655894
+A → B,A-test (internal),class-conditional,"share_{0,1} (uncertain)",0.41828892639133736,0.4066316242880724,0.4291176252696922
+A → B,A-test (internal),class-conditional,share_empty,0.0,0.0,0.0
+A → B,B-test (external),split (marginal),coverage,0.9369060345901844,0.9271757098518261,0.9471093186954637
+A → B,B-test (external),split (marginal),coverage_septic,0.0,0.0,0.0
+A → B,B-test (external),split (marginal),coverage_non_septic,0.9503316324833518,0.9408226436054016,0.9601888419718752
+A → B,B-test (external),split (marginal),mean_set_size,0.9459634946973523,0.9360363312307607,0.9561692877517167
+A → B,B-test (external),split (marginal),share_{0},0.9459634946973523,0.9360363312307607,0.9561692877517167
+A → B,B-test (external),split (marginal),share_{1},0.0,0.0,0.0
+A → B,B-test (external),split (marginal),"share_{0,1} (uncertain)",0.0,0.0,0.0
+A → B,B-test (external),split (marginal),share_empty,0.05403650530264772,0.043830712248283304,0.06396366876923935
+A → B,B-test (external),class-conditional,coverage,0.938801477002184,0.9288970816957586,0.9490077491214992
+A → B,B-test (external),class-conditional,coverage_septic,0.8565459610027855,0.8197578784678089,0.8888969571230981
+A → B,B-test (external),class-conditional,coverage_non_septic,0.9399801752296812,0.9299354468142299,0.9504304546075029
+A → B,B-test (external),class-conditional,mean_set_size,1.373074223950784,1.362914248885575,1.3845160809882053
+A → B,B-test (external),class-conditional,share_{0},0.5621462442038158,0.5496605501994384,0.5751826261726325
+A → B,B-test (external),class-conditional,share_{1},0.06477953184540011,0.053616008252211016,0.07497803046621435
+A → B,B-test (external),class-conditional,"share_{0,1} (uncertain)",0.3730742239507841,0.3629142488855749,0.38451608098820544
+A → B,B-test (external),class-conditional,share_empty,0.0,0.0,0.0
+A → B,B-test (external),"weighted class-conditional, weights (a)",coverage,0.9419168235270969,0.9321655363203584,0.9518572544185565
+A → B,B-test (external),"weighted class-conditional, weights (a)",coverage_septic,0.8546889507892294,0.8185453689992238,0.8867093265903518
+A → B,B-test (external),"weighted class-conditional, weights (a)",coverage_non_septic,0.9431667742171544,0.9333270629403846,0.9533771025109814
+A → B,B-test (external),"weighted class-conditional, weights (a)",mean_set_size,1.409769726702127,1.3999094265248784,1.4206761242365764
+A → B,B-test (external),"weighted class-conditional, weights (a)",share_{0},0.5287694053295381,0.5165897528287157,0.5413828918925079
+A → B,B-test (external),"weighted class-conditional, weights (a)",share_{1},0.06146086796833496,0.05053073520166747,0.07157727754888776
+A → B,B-test (external),"weighted class-conditional, weights (a)","share_{0,1} (uncertain)",0.40976972670212697,0.3999094265248783,0.4206761242365763
+A → B,B-test (external),"weighted class-conditional, weights (a)",share_empty,0.0,0.0,0.0
+A → B,B-test (external),"weighted class-conditional, weights (b)",coverage,0.8798197690052535,0.8683426933920386,0.8919178156196037
+A → B,B-test (external),"weighted class-conditional, weights (b)",coverage_septic,0.9851439182915506,0.9782124599195516,0.990648055142917
+A → B,B-test (external),"weighted class-conditional, weights (b)",coverage_non_septic,0.8783105038019652,0.8665925981908356,0.8905869990358232
+A → B,B-test (external),"weighted class-conditional, weights (b)",mean_set_size,1.85130287070984,1.8399094538504566,1.8633604052649797
+A → B,B-test (external),"weighted class-conditional, weights (b)",share_{0},0.020948245895940867,0.019513091527325683,0.022544218886177837
+A → B,B-test (external),"weighted class-conditional, weights (b)",share_{1},0.12774888339421922,0.11530005142967108,0.13961618917184163
+A → B,B-test (external),"weighted class-conditional, weights (b)","share_{0,1} (uncertain)",0.8513028707098399,0.8399094538504567,0.8633604052649795
+A → B,B-test (external),"weighted class-conditional, weights (b)",share_empty,0.0,0.0,0.0
+A → B,B-test (external),weighted (marginal),coverage,0.8425864590643467,0.8305415146444762,0.8549523101210433
+A → B,B-test (external),weighted (marginal),coverage_septic,0.0,0.0,0.0
+A → B,B-test (external),weighted (marginal),coverage_non_septic,0.8546604841767731,0.8425657019105733,0.866951464526868
+A → B,B-test (external),weighted (marginal),mean_set_size,0.84843675190692,0.8361143276868817,0.8606875626412667
+A → B,B-test (external),weighted (marginal),share_{0},0.84843675190692,0.8361143276868817,0.8606875626412667
+A → B,B-test (external),weighted (marginal),share_{1},0.0,0.0,0.0
+A → B,B-test (external),weighted (marginal),"share_{0,1} (uncertain)",0.0,0.0,0.0
+A → B,B-test (external),weighted (marginal),share_empty,0.15156324809308,0.1393124373587334,0.16388567231311837
+A → B,B-test (external),weighted class-conditional,coverage,0.852306340222075,0.8405104252594752,0.8643303986908591
+A → B,B-test (external),weighted class-conditional,coverage_septic,0.9948932219127206,0.9910846953937593,0.997850842224684
+A → B,B-test (external),weighted class-conditional,coverage_non_septic,0.85026311062621,0.838183825358052,0.86249684328438
+A → B,B-test (external),weighted class-conditional,mean_set_size,1.8331748332469782,1.821207559210867,1.8451535197552322
+A → B,B-test (external),weighted class-conditional,share_{0},0.010828288658171061,0.009843062855234534,0.011935999609046182
+A → B,B-test (external),weighted class-conditional,share_{1},0.15599687809485083,0.14365301373750589,0.16816170135451775
+A → B,B-test (external),weighted class-conditional,"share_{0,1} (uncertain)",0.8331748332469782,0.8212075592108667,0.8451535197552321
+A → B,B-test (external),weighted class-conditional,share_empty,0.0,0.0,0.0
+A → B,B-test (external),"weighted class-conditional, weights from the risk",coverage,0.9135179804684169,0.9030110590675723,0.9247851716498223
+A → B,B-test (external),"weighted class-conditional, weights from the risk",coverage_septic,0.915041782729805,0.8868575876255543,0.9407003827063767
+A → B,B-test (external),"weighted class-conditional, weights from the risk",coverage_non_septic,0.9134961448139598,0.9027638416909974,0.9250687540260842
+A → B,B-test (external),"weighted class-conditional, weights from the risk",mean_set_size,1.4587232982009695,1.4482269018199934,1.4701078062151682
+A → B,B-test (external),"weighted class-conditional, weights from the risk",share_{0},0.44920017577113025,0.43754614701832373,0.461250112089641
+A → B,B-test (external),"weighted class-conditional, weights from the risk",share_{1},0.09207652602790038,0.08014871196548805,0.1034448265297206
+A → B,B-test (external),"weighted class-conditional, weights from the risk","share_{0,1} (uncertain)",0.45872329820096935,0.4482269018199935,0.4701078062151683
+A → B,B-test (external),"weighted class-conditional, weights from the risk",share_empty,0.0,0.0,0.0
+A → B,B-test (external),local class-conditional,coverage,0.9052672311455949,0.8943814050718336,0.9166413762722578
+A → B,B-test (external),local class-conditional,coverage_septic,0.8950789229340761,0.8625689300145625,0.9238781397507813
+A → B,B-test (external),local class-conditional,coverage_non_septic,0.9054132267142107,0.8942295009052825,0.9169880121712395
+A → B,B-test (external),local class-conditional,mean_set_size,1.3998530868165093,1.389758320644597,1.4106911346213598
+A → B,B-test (external),local class-conditional,share_{0},0.49985898957834607,0.48792445403578744,0.5128570559763914
+A → B,B-test (external),local class-conditional,share_{1},0.10028792360514459,0.08830568686048543,0.11150035570085748
+A → B,B-test (external),local class-conditional,"share_{0,1} (uncertain)",0.3998530868165094,0.38975832064459703,0.41069113462135975
+A → B,B-test (external),local class-conditional,share_empty,0.0,0.0,0.0
+B → A,B-test (internal),split (marginal),coverage,0.9002302077116304,0.8902213945318204,0.9104279202007948
+B → A,B-test (internal),split (marginal),coverage_septic,0.0,0.0,0.0
+B → A,B-test (internal),split (marginal),coverage_non_septic,0.9131302514020371,0.9029716178771299,0.9231736364393717
+B → A,B-test (internal),split (marginal),mean_set_size,0.9066314249922937,0.8964288106550734,0.9166967641454371
+B → A,B-test (internal),split (marginal),share_{0},0.9066314249922937,0.8964288106550734,0.9166967641454371
+B → A,B-test (internal),split (marginal),share_{1},0.0,0.0,0.0
+B → A,B-test (internal),split (marginal),"share_{0,1} (uncertain)",0.0,0.0,0.0
+B → A,B-test (internal),split (marginal),share_empty,0.09336857500770639,0.08330323585456284,0.1035711893449266
+B → A,B-test (internal),class-conditional,coverage,0.9002433249601564,0.8899437162918344,0.9104481143435571
+B → A,B-test (internal),class-conditional,coverage_septic,0.9131847725162489,0.8813323121401242,0.9389662252408424
+B → A,B-test (internal),class-conditional,coverage_non_septic,0.9000578776851587,0.8895972042323769,0.9102991213234487
+B → A,B-test (internal),class-conditional,mean_set_size,1.30702887762263,1.29777781748459,1.316439744645926
+B → A,B-test (internal),class-conditional,share_{0},0.5861770435033548,0.5722956202073761,0.5997169744633288
+B → A,B-test (internal),class-conditional,share_{1},0.10679407887401539,0.09587397788145736,0.11764510309305481
+B → A,B-test (internal),class-conditional,"share_{0,1} (uncertain)",0.30702887762262987,0.29777781748459003,0.31643974464592606
+B → A,B-test (internal),class-conditional,share_empty,0.0,0.0,0.0
+B → A,A-test (external),split (marginal),coverage,0.8053852958336731,0.7937300680497438,0.8171620411951576
+B → A,A-test (external),split (marginal),coverage_septic,0.0,0.0,0.0
+B → A,A-test (external),split (marginal),coverage_non_septic,0.8230127642114846,0.8113852274749294,0.8342501870285476
+B → A,A-test (external),split (marginal),mean_set_size,0.8146200994999906,0.8029069860583548,0.8263638453228885
+B → A,A-test (external),split (marginal),share_{0},0.8146200994999906,0.8029069860583548,0.8263638453228885
+B → A,A-test (external),split (marginal),share_{1},0.0,0.0,0.0
+B → A,A-test (external),split (marginal),"share_{0,1} (uncertain)",0.0,0.0,0.0
+B → A,A-test (external),split (marginal),share_empty,0.1853799005000094,0.17363615467711144,0.19709301394164522
+B → A,A-test (external),class-conditional,coverage,0.799513165241504,0.788020454501745,0.8106730761147082
+B → A,A-test (external),class-conditional,coverage_septic,0.9417106033977739,0.9202613756566327,0.9599890878567431
+B → A,A-test (external),class-conditional,coverage_non_septic,0.7964008898405596,0.7845390442688135,0.8079293147403829
+B → A,A-test (external),class-conditional,mean_set_size,1.4697202582231785,1.4599529438934642,1.4790402258558684
+B → A,A-test (external),class-conditional,share_{0},0.31804864583398684,0.30689083545809787,0.3288088432084136
+B → A,A-test (external),class-conditional,share_{1},0.21223109594283457,0.20001752030414352,0.22432083620371215
+B → A,A-test (external),class-conditional,"share_{0,1} (uncertain)",0.4697202582231786,0.4599529438934643,0.47904022585586825
+B → A,A-test (external),class-conditional,share_empty,0.0,0.0,0.0
+B → A,A-test (external),"weighted class-conditional, weights (a)",coverage,0.8469042704693313,0.8360511910920759,0.8574744534472794
+B → A,A-test (external),"weighted class-conditional, weights (a)",coverage_septic,0.9543057996485061,0.9369465302700649,0.9681067893709615
+B → A,A-test (external),"weighted class-conditional, weights (a)",coverage_non_septic,0.8445535731457915,0.8333438751709504,0.8554404514898393
+B → A,A-test (external),"weighted class-conditional, weights (a)",mean_set_size,1.6286755710584264,1.618685540760252,1.6382279832053475
+B → A,A-test (external),"weighted class-conditional, weights (a)",share_{0},0.20785209257388784,0.19992551726149582,0.2157918822549266
+B → A,A-test (external),"weighted class-conditional, weights (a)",share_{1},0.1634723363676857,0.15215113496032706,0.17480160885172696
+B → A,A-test (external),"weighted class-conditional, weights (a)","share_{0,1} (uncertain)",0.6286755710584264,0.6186855407602521,0.6382279832053472
+B → A,A-test (external),"weighted class-conditional, weights (a)",share_empty,0.0,0.0,0.0
+B → A,A-test (external),"weighted class-conditional, weights (b)",coverage,0.8320106400998765,0.8209581950159055,0.8427029571558483
+B → A,A-test (external),"weighted class-conditional, weights (b)",coverage_septic,0.9874048037492678,0.9778710720413777,0.9940156616702497
+B → A,A-test (external),"weighted class-conditional, weights (b)",coverage_non_septic,0.8286095279613804,0.8170413464140713,0.8396062255206775
+B → A,A-test (external),"weighted class-conditional, weights (b)",mean_set_size,1.7999774148823378,1.7882599383925684,1.8117351648945381
+B → A,A-test (external),"weighted class-conditional, weights (b)",share_{0},0.020326605895970438,0.018762833459631974,0.02197541730255517
+B → A,A-test (external),"weighted class-conditional, weights (b)",share_{1},0.17969597922169175,0.16804672124082287,0.19124222578996625
+B → A,A-test (external),"weighted class-conditional, weights (b)","share_{0,1} (uncertain)",0.7999774148823378,0.7882599383925685,0.8117351648945381
+B → A,A-test (external),"weighted class-conditional, weights (b)",share_empty,0.0,0.0,0.0
+B → A,A-test (external),weighted (marginal),coverage,0.8483472085421934,0.8370457234277993,0.8590841467092747
+B → A,A-test (external),weighted (marginal),coverage_septic,0.0,0.0,0.0
+B → A,A-test (external),weighted (marginal),coverage_non_septic,0.866914984325215,0.8558861432358916,0.8772880894575246
+B → A,A-test (external),weighted (marginal),mean_set_size,0.8594139161966662,0.8480638165887995,0.8702464933138836
+B → A,A-test (external),weighted (marginal),share_{0},0.8594139161966662,0.8480638165887995,0.8702464933138836
+B → A,A-test (external),weighted (marginal),share_{1},0.0,0.0,0.0
+B → A,A-test (external),weighted (marginal),"share_{0,1} (uncertain)",0.0,0.0,0.0
+B → A,A-test (external),weighted (marginal),share_empty,0.14058608380333382,0.12975350668611643,0.15193618341120055
+B → A,A-test (external),weighted class-conditional,coverage,0.8444261811702856,0.8335472638801897,0.8549240087684823
+B → A,A-test (external),weighted class-conditional,coverage_septic,0.99502050380785,0.9894758684635745,0.9991194759405869
+B → A,A-test (external),weighted class-conditional,coverage_non_septic,0.8411301231544464,0.8298383440946863,0.8520575812094093
+B → A,A-test (external),weighted class-conditional,mean_set_size,1.8202161897651774,1.8089597131421018,1.8314739377918086
+B → A,A-test (external),weighted class-conditional,share_{0},0.012823327917087523,0.011668670480736424,0.013985164055368461
+B → A,A-test (external),weighted class-conditional,share_{1},0.16696048231773497,0.155641504292217,0.17828591997653687
+B → A,A-test (external),weighted class-conditional,"share_{0,1} (uncertain)",0.8202161897651775,0.8089597131421018,0.8314739377918087
+B → A,A-test (external),weighted class-conditional,share_empty,0.0,0.0,0.0
+B → A,A-test (external),"weighted class-conditional, weights from the risk",coverage,0.8871246008394136,0.8771957442957428,0.8966081293707795
+B → A,A-test (external),"weighted class-conditional, weights from the risk",coverage_septic,0.8479789103690686,0.8152940976055296,0.877659819945809
+B → A,A-test (external),"weighted class-conditional, weights from the risk",coverage_non_septic,0.8879813825865639,0.8777221306297243,0.8975986720176773
+B → A,A-test (external),"weighted class-conditional, weights from the risk",mean_set_size,1.366845047271906,1.3583342911630514,1.3752993700741716
+B → A,A-test (external),"weighted class-conditional, weights from the risk",share_{0},0.5139870888410698,0.5012257949643284,0.5268169668496583
+B → A,A-test (external),"weighted class-conditional, weights from the risk",share_{1},0.11916786388702422,0.10926907825141687,0.12977704829509648
+B → A,A-test (external),"weighted class-conditional, weights from the risk","share_{0,1} (uncertain)",0.366845047271906,0.35833429116305143,0.3752993700741714
+B → A,A-test (external),"weighted class-conditional, weights from the risk",share_empty,0.0,0.0,0.0
+B → A,A-test (external),local class-conditional,coverage,0.8929904577877877,0.8831012385421213,0.902250156534691
+B → A,A-test (external),local class-conditional,coverage_septic,0.9191564147627417,0.8945028297903885,0.9400971732741931
+B → A,A-test (external),local class-conditional,coverage_non_septic,0.8924177634742247,0.882294340680349,0.9018201485750572
+B → A,A-test (external),local class-conditional,mean_set_size,1.5014586221823498,1.4915000098514666,1.5107077505286013
+B → A,A-test (external),local class-conditional,share_{0},0.3839971894075798,0.37195772313600867,0.39517590302158684
+B → A,A-test (external),local class-conditional,share_{1},0.11454418841007045,0.10472927370293814,0.1250552465828498
+B → A,A-test (external),local class-conditional,"share_{0,1} (uncertain)",0.5014586221823497,0.49150000985146647,0.5107077505286014
+B → A,A-test (external),local class-conditional,share_empty,0.0,0.0,0.0

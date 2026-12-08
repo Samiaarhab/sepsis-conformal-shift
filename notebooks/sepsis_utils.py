@@ -224,3 +224,72 @@ def early_warning_rows(df):
     (not set to 0: the patient is septic then, but an alert would no longer be early)."""
     onset = df["patient_id"].map(sepsis_onset(df)["onset_iculos"])   # NaN for non-septic patients
     return ~(df["ICULOS"] >= onset)                                  # comparison with NaN is False -> kept
+
+
+# --------------------------------------------------------------------------- conformal prediction (notebooks 09 and 10)
+#
+# With p = predicted risk of sepsis, the non-conformity score of a label y is s(x, y) = 1 - p(y | x):
+# s(x, 1) = 1 - p and s(x, 0) = p. A label is put in the prediction set when its score is at most the
+# threshold q learned on calibration hours. Possible sets: {0} (no sepsis), {1} (sepsis: alert),
+# {0, 1} (the model does not know: defer to the clinician) and {} (empty).
+
+def conformal_quantile(scores, alpha):
+    """Split-conformal threshold: the ceil((n + 1)(1 - alpha))-th smallest of the n calibration scores.
+    Infinite (every label kept) when that rank is above n, i.e. too few calibration scores for alpha."""
+    s = np.sort(np.asarray(scores, dtype=float))
+    k = int(np.ceil((len(s) + 1) * (1 - alpha) - 1e-9))   # - 1e-9: (n + 1)(1 - alpha) can be 9.000000001
+    return s[k - 1] if k <= len(s) else np.inf
+
+
+def weighted_conformal_quantile(cal_scores, cal_weights, test_weights, alpha):
+    """Weighted split conformal (Tibshirani et al., 2019): one threshold per test point.
+
+    Calibration score i gets the weight w(X_i); the test point gets its own weight w(x), placed on a
+    score of +infinity. The threshold is the (1 - alpha) quantile of this weighted distribution. With all
+    weights equal to 1 it gives exactly conformal_quantile. Multiplying all weights by the same number
+    changes nothing, so w(x) = c(x) / (1 - c(x)) needs no correction for the sizes of the two samples.
+    """
+    order = np.argsort(np.asarray(cal_scores, dtype=float), kind="mergesort")
+    s = np.asarray(cal_scores, dtype=float)[order]
+    cum = np.cumsum(np.asarray(cal_weights, dtype=float)[order])
+    target = (1 - alpha) * (cum[-1] + np.asarray(test_weights, dtype=float)) - 1e-9 * cum[-1]
+    idx = np.searchsorted(cum, target, side="left")      # first calibration score reaching the target mass
+    out = np.full(len(target), np.inf)
+    ok = idx < len(s)
+    out[ok] = s[idx[ok]]
+    return out
+
+
+def prediction_sets(p, q0, q1):
+    """Which labels are in the set of each hour: 0 if p <= q0, 1 if 1 - p <= q1.
+    q0 and q1 are numbers or one value per hour (weighted conformal). Returns two boolean arrays."""
+    p = np.asarray(p, dtype=float)
+    return p <= q0, (1 - p) <= q1
+
+
+def set_metrics(y, has0, has1, w=None):
+    """Coverage and content of the prediction sets, optionally weighted (patient bootstrap).
+    coverage = share of hours whose true label is in the set; it is also given separately for the septic
+    (y = 1) and the other hours. 'uncertain' = set {0, 1}, the model defers to the clinician."""
+    y = np.asarray(y).astype(bool)
+    w = np.ones(len(y)) if w is None else np.asarray(w, dtype=float)
+    covered = np.where(y, has1, has0)
+    size = has0.astype(int) + has1.astype(int)
+    n, n_pos = w.sum(), (w * y).sum()
+    share = lambda m: (w * m).sum() / n
+    return {
+        "coverage": share(covered),
+        "coverage_septic": (w * (covered & y)).sum() / n_pos,
+        "coverage_non_septic": (w * (covered & ~y)).sum() / (n - n_pos),
+        "mean_set_size": (w * size).sum() / n,
+        "share_{0}": share(has0 & ~has1),
+        "share_{1}": share(has1 & ~has0),
+        "share_{0,1} (uncertain)": share(has0 & has1),
+        "share_empty": share(~has0 & ~has1),
+    }
+
+
+def effective_sample_size(w):
+    """(sum w)^2 / sum w^2: how many equally weighted points the weighted calibration set is worth."""
+    w = np.asarray(w, dtype=float)
+    return w.sum() ** 2 / np.sum(w ** 2)
