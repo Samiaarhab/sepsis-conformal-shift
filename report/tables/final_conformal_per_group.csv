@@ -1,0 +1,25 @@
+direction,method,group of tests,label,coverage,within ±0.02,below 0.85 (O5 flag)
+A → B,CC,few (0-14),septic,"0.763 [0.689, 0.829]",False,True
+A → B,CC,few (0-14),non-septic,"0.977 [0.971, 0.983]",False,False
+A → B,CC,middle (15-18),septic,"0.804 [0.730, 0.874]",False,True
+A → B,CC,middle (15-18),non-septic,"0.928 [0.906, 0.949]",False,False
+A → B,CC,many (19+),septic,"0.985 [0.964, 1.000]",False,False
+A → B,CC,many (19+),non-septic,"0.739 [0.689, 0.796]",False,True
+A → B,RW + MT,few (0-14),septic,"0.923 [0.873, 0.962]",False,False
+A → B,RW + MT,few (0-14),non-septic,"0.910 [0.902, 0.918]",True,False
+A → B,RW + MT,middle (15-18),septic,"0.981 [0.953, 0.999]",False,False
+A → B,RW + MT,middle (15-18),non-septic,"0.811 [0.785, 0.838]",False,True
+A → B,RW + MT,many (19+),septic,"0.926 [0.884, 0.968]",False,False
+A → B,RW + MT,many (19+),non-septic,"0.861 [0.820, 0.910]",False,False
+B → A,CC,few (0-14),septic,"0.819 [0.744, 0.884]",False,True
+B → A,CC,few (0-14),non-septic,"0.879 [0.872, 0.886]",False,False
+B → A,CC,middle (15-18),septic,"0.902 [0.847, 0.951]",True,False
+B → A,CC,middle (15-18),non-septic,"0.891 [0.879, 0.901]",True,False
+B → A,CC,many (19+),septic,"0.997 [0.993, 0.999]",False,False
+B → A,CC,many (19+),non-septic,"0.614 [0.591, 0.638]",False,True
+B → A,RW + MT,few (0-14),septic,"0.826 [0.752, 0.892]",False,True
+B → A,RW + MT,few (0-14),non-septic,"0.861 [0.853, 0.869]",False,False
+B → A,RW + MT,middle (15-18),septic,"0.730 [0.643, 0.815]",False,True
+B → A,RW + MT,middle (15-18),non-septic,"0.950 [0.943, 0.957]",False,False
+B → A,RW + MT,many (19+),septic,"0.783 [0.738, 0.827]",False,True
+B → A,RW + MT,many (19+),non-septic,"0.926 [0.913, 0.939]",False,False
