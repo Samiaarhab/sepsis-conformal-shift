@@ -10,11 +10,11 @@ Each owner must be able to explain, line by line, the notebooks of her module at
 
 | Module | Owner | Scope | Notebooks / files |
 |---|---|---|---|
-| M1 – Data pipeline | Samia Arhab | Loading, quality checks, EDA, patient-level splits, causal imputation, rolling features, leakage tests | `01_first_look`, `02_data_preparation`, `03_eda`, `07_features_6h` |
-| M2 – Models & calibration | Meriam Boumediene | Logistic baseline, LightGBM, tuning with grouped CV, Platt recalibration | `04_baseline`, `06_baseline_checks`, `08_lightgbm` |
+| M1 – Data pipeline | Meriam Boumediene | Loading, quality checks, EDA, patient-level splits, causal imputation, rolling features, leakage tests | `01_first_look`, `02_data_preparation`, `03_eda`, `07_features_6h` |
+| M2 – Models & calibration | Samia Arhab  | Logistic baseline, LightGBM, tuning with grouped CV, Platt recalibration | `04_baseline`, `06_baseline_checks`, `08_lightgbm` |
 | M3 – Conformal under shift | Imane Bouna Moctar | Domain classifier, split / weighted / class-conditional / Mondrian conformal, coverage and set size | `09_conformal` |
 | M4 – Statistical evaluation | Shared | Samia: shift diagnostics (KS tests, domain classifier AUROC). Meriam: patient bootstrap, paired tests + Holm. Imane: subgroup coverage audit (O5) | `05_evaluation`, `10_fairness_audit`, `sepsis_utils.py` |
-| Final deliverable | *to confirm* | Model selection, EBM, ensemble, PhysioNet benchmark, final conformal method | `11_model_selection`, `12_ebm`, `13_ensemble`, `14_benchmarks`, `15_final_conformal` |
+| Final deliverable | Shared | Model selection, EBM, ensemble, PhysioNet benchmark, final conformal method | `11_model_selection`, `12_ebm`, `13_ensemble`, `14_benchmarks`, `15_final_conformal` |
 
 ## Work log
 
