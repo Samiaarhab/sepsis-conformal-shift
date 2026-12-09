@@ -1,4 +1,4 @@
-"""Small helpers shared by notebooks 04 (baseline) and 05 (evaluation).
+"""Small helpers shared by the notebooks (04 to 15).
 
 They live in a .py file, not in a notebook, so that the model saved in notebook 04
 can be loaded again in notebook 05 (loading a saved model needs the code of its steps).
@@ -224,3 +224,203 @@ def early_warning_rows(df):
     (not set to 0: the patient is septic then, but an alert would no longer be early)."""
     onset = df["patient_id"].map(sepsis_onset(df)["onset_iculos"])   # NaN for non-septic patients
     return ~(df["ICULOS"] >= onset)                                  # comparison with NaN is False -> kept
+
+
+# --------------------------------------------------------------------------- conformal prediction (notebooks 09 and 10)
+#
+# With p = predicted risk of sepsis, the non-conformity score of a label y is s(x, y) = 1 - p(y | x):
+# s(x, 1) = 1 - p and s(x, 0) = p. A label is put in the prediction set when its score is at most the
+# threshold q learned on calibration hours. Possible sets: {0} (no sepsis), {1} (sepsis: alert),
+# {0, 1} (the model does not know: defer to the clinician) and {} (empty).
+
+def conformal_quantile(scores, alpha):
+    """Split-conformal threshold: the ceil((n + 1)(1 - alpha))-th smallest of the n calibration scores.
+    Infinite (every label kept) when that rank is above n, i.e. too few calibration scores for alpha."""
+    s = np.sort(np.asarray(scores, dtype=float))
+    k = int(np.ceil((len(s) + 1) * (1 - alpha) - 1e-9))   # - 1e-9: (n + 1)(1 - alpha) can be 9.000000001
+    return s[k - 1] if k <= len(s) else np.inf
+
+
+def weighted_conformal_quantile(cal_scores, cal_weights, test_weights, alpha):
+    """Weighted split conformal (Tibshirani et al., 2019): one threshold per test point.
+
+    Calibration score i gets the weight w(X_i); the test point gets its own weight w(x), placed on a
+    score of +infinity. The threshold is the (1 - alpha) quantile of this weighted distribution. With all
+    weights equal to 1 it gives exactly conformal_quantile. Multiplying all weights by the same number
+    changes nothing, so w(x) = c(x) / (1 - c(x)) needs no correction for the sizes of the two samples.
+    """
+    order = np.argsort(np.asarray(cal_scores, dtype=float), kind="mergesort")
+    s = np.asarray(cal_scores, dtype=float)[order]
+    cum = np.cumsum(np.asarray(cal_weights, dtype=float)[order])
+    target = (1 - alpha) * (cum[-1] + np.asarray(test_weights, dtype=float)) - 1e-9 * cum[-1]
+    idx = np.searchsorted(cum, target, side="left")      # first calibration score reaching the target mass
+    out = np.full(len(target), np.inf)
+    ok = idx < len(s)
+    out[ok] = s[idx[ok]]
+    return out
+
+
+def prediction_sets(p, q0, q1):
+    """Which labels are in the set of each hour: 0 if p <= q0, 1 if 1 - p <= q1.
+    q0 and q1 are numbers or one value per hour (weighted conformal). Returns two boolean arrays."""
+    p = np.asarray(p, dtype=float)
+    return p <= q0, (1 - p) <= q1
+
+
+def set_metrics(y, has0, has1, w=None):
+    """Coverage and content of the prediction sets, optionally weighted (patient bootstrap).
+    coverage = share of hours whose true label is in the set; it is also given separately for the septic
+    (y = 1) and the other hours. 'uncertain' = set {0, 1}, the model defers to the clinician."""
+    y = np.asarray(y).astype(bool)
+    w = np.ones(len(y)) if w is None else np.asarray(w, dtype=float)
+    covered = np.where(y, has1, has0)
+    size = has0.astype(int) + has1.astype(int)
+    n, n_pos = w.sum(), (w * y).sum()
+    share = lambda m: (w * m).sum() / n
+    return {
+        "coverage": share(covered),
+        "coverage_septic": (w * (covered & y)).sum() / n_pos,
+        "coverage_non_septic": (w * (covered & ~y)).sum() / (n - n_pos),
+        "mean_set_size": (w * size).sum() / n,
+        "share_{0}": share(has0 & ~has1),
+        "share_{1}": share(has1 & ~has0),
+        "share_{0,1} (uncertain)": share(has0 & has1),
+        "share_empty": share(~has0 & ~has1),
+    }
+
+
+def effective_sample_size(w):
+    """(sum w)^2 / sum w^2: how many equally weighted points the weighted calibration set is worth."""
+    w = np.asarray(w, dtype=float)
+    return w.sum() ** 2 / np.sum(w ** 2)
+
+
+# --------------------------------------------------------------------------- Deliverable 4 (notebooks 11 to 15)
+
+LABS = ["BaseExcess", "HCO3", "FiO2", "pH", "PaCO2", "SaO2", "AST", "BUN", "Alkalinephos", "Calcium", "Chloride",
+        "Creatinine", "Bilirubin_direct", "Glucose", "Lactate", "Magnesium", "Phosphate", "Potassium",
+        "Bilirubin_total", "TroponinI", "Hct", "Hgb", "PTT", "WBC", "Fibrinogen", "Platelets"]
+
+
+def n_lab_tests(features):
+    """Number of the 26 lab tests done at least once up to each hour (notebook 10), from the
+    "never measured" indicators. Uses no label and only hours <= t."""
+    return len(LABS) - features[[f"{v}_missing" for v in LABS]].sum(axis=1)
+
+
+def tests_group(n_tests, cuts):
+    """Subgroup 'few / middle / many tests' of notebook 10. cuts = the two cut points, computed on the
+    A-train hours (thirds), without labels."""
+    return np.digitize(np.asarray(n_tests, dtype=float), cuts, right=True)   # 0: <= cuts[0], 1: <= cuts[1], 2: above
+
+
+def _hours_to_sepsis(patient_ids, labels):
+    """For each hour: is the patient septic, and d = t - t_sepsis (t = hour index inside the patient,
+    t_sepsis = first positive hour + 6, as in the official code). d is NaN for non-septic patients."""
+    pid, y = np.asarray(patient_ids), np.asarray(labels).astype(int)
+    t = pd.Series(pid).groupby(pid, sort=False).cumcount().to_numpy()
+    pos_t = pd.Series(np.where(y == 1, t, np.nan)).groupby(pid, sort=False).transform("min").to_numpy()
+    return ~np.isnan(pos_t), t - (pos_t + 6)
+
+
+def physionet_utility_rows(patient_ids, labels, alerts):
+    """Utility of each hour given yes/no alerts (rules in physionet_utility_per_patient)."""
+    septic, d = _hours_to_sepsis(patient_ids, labels)
+    alert = np.asarray(alerts).astype(bool)
+    u = np.zeros(len(alert))
+    early, late = septic & (d <= -6), septic & (d > -6) & (d <= 3)
+    u[early & alert] = np.maximum(d[early & alert] / 6 + 2, -0.05)
+    u[late & alert] = (3 - d[late & alert]) / 9
+    u[late & ~alert] = -2 * (d[late & ~alert] + 6) / 9
+    u[~septic & alert] = -0.05
+    return u
+
+
+
+def physionet_utility_per_patient(patient_ids, labels, alerts):
+    """Clinical utility of the PhysioNet/CinC Challenge 2019, per patient.
+
+    Same rules as compute_prediction_utility() in the official evaluate_sepsis_score.py
+    (https://github.com/physionetchallenges/evaluation-2019), written with arrays instead of a loop over hours.
+    Rows must be in time order inside each patient. With t_sepsis = first positive hour + 6 and d = t - t_sepsis:
+    - septic patient, alert: max(d / 6 + 2, -0.05) if d <= -6 (best at 6 h before onset), (3 - d) / 9 if -6 < d <= 3;
+    - septic patient, no alert: 0 if d <= -6, -2 (d + 6) / 9 if -6 < d <= 3 (missed sepsis costs up to -2);
+    - non-septic patient: -0.05 per alert (false alarm), 0 otherwise; hours with d > 3 count 0.
+    Returns a table with, per patient, the utility of the alerts, of the best possible alerts (alert from
+    12 h before to 3 h after onset) and of no alert at all ('inaction').
+    """
+    pid = np.asarray(patient_ids)
+    no_alert = np.zeros(len(pid), bool)
+    septic, d = _hours_to_sepsis(pid, labels)
+    best = septic & (d >= -12) & (d <= 3)
+    out = pd.DataFrame({"pid": pid, "observed": physionet_utility_rows(pid, labels, alerts),
+                        "best": physionet_utility_rows(pid, labels, best),
+                        "inaction": physionet_utility_rows(pid, labels, no_alert)})
+    return out.groupby("pid", sort=False).sum()
+
+
+def normalized_utility(per_patient, w=None):
+    """Normalized utility of the challenge: (observed - inaction) / (best - inaction), summed over patients.
+    1 = perfect alerts, 0 = never raising an alert. w = bootstrap weight of each patient (optional)."""
+    w = np.ones(len(per_patient)) if w is None else np.asarray(w, dtype=float)
+    s = lambda c: np.sum(w * per_patient[c].to_numpy())
+    return (s("observed") - s("inaction")) / (s("best") - s("inaction"))
+
+
+def evaluate_models(patient_ids, y, scores, n_boot=1000, seed=42, probabilities=()):
+    """AUROC, AUPRC, AUPRC / prevalence (and Brier, ECE for the names in `probabilities`) of several score
+    vectors on the same hours, with 95 % patient-bootstrap intervals (same resamples for every model).
+    scores = {model name: score of each hour}. Returns (table, bootstrap replicates)."""
+    fm = {m: FastMetrics(y, s, is_probability=m in probabilities) for m, s in scores.items()}
+
+    def compute(w=None):
+        return {(m, k): v for m, f in fm.items() for k, v in f.compute(w, calibration=m in probabilities).items()
+                if k != "prevalence"}
+
+    point = pd.Series(compute())
+    reps = patient_bootstrap(patient_ids, compute, n_boot=n_boot, seed=seed)
+    low, high = percentile_ci(reps)
+    table = pd.DataFrame({"estimate": point, "ci_low": low, "ci_high": high})
+    table.index.names = ["model", "metric"]
+    return table, reps
+
+
+def paired_comparison(patient_ids, y, score_a, score_b, n_boot=1000, seed=42):
+    """Model a - model b on the same hours: difference of AUPRC and AUROC, 95 % paired patient-bootstrap
+    interval and two-sided bootstrap p-value (to be corrected with holm() over the family of tests)."""
+    fa, fb = FastMetrics(y, score_a, is_probability=False), FastMetrics(y, score_b, is_probability=False)
+
+    def diff(w=None):
+        ra, rb = fa.compute(w, calibration=False), fb.compute(w, calibration=False)
+        return {"AUPRC": ra["AUPRC"] - rb["AUPRC"], "AUROC": ra["AUROC"] - rb["AUROC"]}
+
+    point = diff()
+    reps = patient_bootstrap(patient_ids, diff, n_boot=n_boot, seed=seed)
+    return [{"metric": m, "difference": point[m], "ci_low": reps[m].quantile(0.025),
+             "ci_high": reps[m].quantile(0.975), "p_value": bootstrap_p_value(reps[m])} for m in point]
+
+
+def format_ci(table, digits=3):
+    """'estimate [low, high]' strings from a table with columns estimate, ci_low, ci_high."""
+    return table.apply(lambda r: f"{r['estimate']:.{digits}f} [{r['ci_low']:.{digits}f}, {r['ci_high']:.{digits}f}]",
+                       axis=1)
+
+
+def utility_gain_per_hour(patient_ids, labels):
+    """For threshold search: the utility gained by raising an alert at each hour (alert minus no alert), and the
+    normaliser (best - inaction) of the set. The normalised utility of any set of alerts is then
+    gain[alerts].sum() / normaliser, so all thresholds can be scored with one sort."""
+    ones = np.ones(len(np.asarray(labels)), bool)
+    with_alert = physionet_utility_rows(patient_ids, labels, ones)
+    without = physionet_utility_rows(patient_ids, labels, ~ones)
+    per_patient = physionet_utility_per_patient(patient_ids, labels, ~ones)
+    return with_alert - without, per_patient["best"].sum() - per_patient["inaction"].sum()
+
+
+def best_utility_threshold(score, gain, normaliser):
+    """Threshold on the score that maximises the normalised utility (alert = score >= threshold)."""
+    order = np.argsort(-np.asarray(score, dtype=float), kind="mergesort")
+    s, cum = np.asarray(score, dtype=float)[order], np.cumsum(np.asarray(gain)[order])
+    last_of_tie = np.r_[np.flatnonzero(np.diff(s) != 0), len(s) - 1]      # thresholds between distinct scores
+    k = last_of_tie[np.argmax(cum[last_of_tie])]
+    return s[k], cum[k] / normaliser
